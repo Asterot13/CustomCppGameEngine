@@ -74,10 +74,12 @@ bool Game::Init()
 	boxObject->AddComponent(new eng::PhysicsComponent(boxBody));
 #endif
 	
+	// 3D scene
 	// auto scene = eng::Scene::Load("scenes/TestLevel.sc");
 	// m_scene = scene;
 	// eng::Engine::GetInstance().SetScene(scene);
 	
+	// 2D scene
 	m_scene = std::make_shared<eng::Scene>();
 	eng::Engine::GetInstance().SetScene(m_scene);
 	

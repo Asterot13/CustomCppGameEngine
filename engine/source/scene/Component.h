@@ -12,14 +12,14 @@ namespace eng
     public:
         virtual ~Component() = default;
         virtual void Init();
-        virtual void Update(float DeltaTime) = 0;
+        virtual void Update(float DeltaTime);
         virtual void LoadProperties(const nlohmann::json& properties);
-        virtual size_t GetTypeId() const = 0;
+        virtual size_t GetTypeID() const = 0;
         
         GameObject* GetOwner() const;
         
         template<typename T>
-        static size_t StaticTypeId()
+        static size_t StaticTypeID()
         {
             static size_t typeID = next_id++;
             return typeID;
@@ -61,26 +61,34 @@ namespace eng
         void RegisterComponent(const std::string& name)
         {
             m_componentCreators.emplace(name, std::make_unique<ComponentCreator<T>>());
+            m_parentMap[T::TypeID()].push_back(Component::StaticTypeID<Component>());
         }
         
-        Component* CreateComponent(const std::string& name)
+        template<typename T, typename ParentType>
+        void RegisterComponent(const std::string& name)
         {
-            auto it = m_componentCreators.find(name);
-            if (it != m_componentCreators.end())
-            {
-                return it->second->CreateComponent();
-            }
-            return nullptr;
+            m_componentCreators.emplace(name, std::make_unique<ComponentCreator<T>>());
+            m_parentMap[T::TypeID()].push_back(Component::StaticTypeID<ParentType>());
         }
+        
+        Component* CreateComponent(const std::string& name);
+        bool HasParent(size_t ObjectType, size_t ParentType);
         
     private:
         std::unordered_map<std::string, std::unique_ptr<ComponentCreatorBase>> m_componentCreators;
+        std::unordered_map<size_t, std::vector<size_t>> m_parentMap;
     };
     
 #define COMPONENT(ComponentClass) \
 public: \
-    static size_t TypeId() { return eng::Component::StaticTypeId<ComponentClass>(); } \
-    size_t GetTypeId() const override { return TypeId(); } \
+    static size_t TypeID() { return eng::Component::StaticTypeID<ComponentClass>(); } \
+    size_t GetTypeID() const override { return TypeID(); } \
     static void Register() { eng::ComponentFactory::GetInstance().RegisterComponent<ComponentClass>(std::string(#ComponentClass)); }
+    
+#define COMPONENT_PARENT(ComponentClass, ParentComponentClass) \
+public: \
+    static size_t TypeID() { return eng::Component::StaticTypeID<ComponentClass>(); } \
+    size_t GetTypeID() const override { return TypeID(); } \
+    static void Register() { eng::ComponentFactory::GetInstance().RegisterComponent<ComponentClass, ParentComponentClass>(std::string(#ComponentClass)); }
     
 }

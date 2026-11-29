@@ -2,18 +2,37 @@
 #include <algorithm>
 #include <nlohmann/json.hpp>
 #include "Engine.h"
-#include "components/AnimationComponent.h"
-#include "components/MeshComponent.h"
-#include "components/LightComponent.h"
-#include "components/CameraComponent.h"
-#include "components/PhysicsComponent.h"
-#include "components/PlayerControllerComponent.h"
-#include "components/AudioListenerComponent.h"
-#include "components/AudioComponent.h"
-#include "components/SpriteComponent.h"
+#include "scene/components/MeshComponent.h"
+#include "scene/components/AnimationComponent.h"
+#include "scene/components/LightComponent.h"
+#include "scene/components/CameraComponent.h"
+#include "scene/components/PhysicsComponent.h"
+#include "scene/components/PlayerControllerComponent.h"
+#include "scene/components/AudioListenerComponent.h"
+#include "scene/components/AudioComponent.h"
+#include "scene/components/SpriteComponent.h"
+#include "scene/components/ui/UIElementComponent.h"
+#include "scene/components/ui/CanvasComponent.h"
+#include "scene/components/ui/TextComponent.h"
 
 namespace eng
 {
+    void Scene::RegisterTypes()
+    {
+        AnimationComponent::Register();
+        AudioListenerComponent::Register();
+        AudioComponent::Register();
+        CameraComponent::Register();
+        LightComponent::Register();
+        MeshComponent::Register();
+        PhysicsComponent::Register();
+        PlayerControllerComponent::Register();
+        SpriteComponent::Register();
+        UIElementComponent::Register();
+        CanvasComponent::Register();
+        TextComponent::Register();
+    }
+    
     void Scene::Update(float DeltaTime)
     {
         m_gameObjects.erase
@@ -221,19 +240,6 @@ namespace eng
         }
         
         return obj;
-    }
-
-    void Scene::RegisterTypes()
-    {
-        AnimationComponent::Register();
-        AudioListenerComponent::Register();
-        AudioComponent::Register();
-        CameraComponent::Register();
-        LightComponent::Register();
-        MeshComponent::Register();
-        PhysicsComponent::Register();
-        PlayerControllerComponent::Register();
-        SpriteComponent::Register();
     }
 
     void Scene::SetMainCamera(GameObject* camera)

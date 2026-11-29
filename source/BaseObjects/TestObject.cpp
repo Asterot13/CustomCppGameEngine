@@ -124,7 +124,4 @@ void TestObject::Update(float DeltaTime)
     //     Position.y -= 0.01f;
     // }
     // SetPosition(Position);
-    
-    
-    
 }

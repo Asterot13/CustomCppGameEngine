@@ -1,4 +1,5 @@
 ﻿#pragma once
+
 #include <string>
 #include <vector>
 #include <memory>
@@ -21,6 +22,7 @@ namespace eng
         void SetName(const std::string& name);
         GameObject* GetParent() const;
         GameObject* FindChildByName(const std::string& name);
+        const std::vector<std::unique_ptr<GameObject>>& GetChildren() const;
         bool SetParent(GameObject* parent);
         Scene* GetScene() const;
         
@@ -35,14 +37,15 @@ namespace eng
         template<typename T, typename = typename std::enable_if_t<std::is_base_of_v<Component, T>>>
         T* GetComponent()
         {
-            size_t typeID = Component::StaticTypeId<T>();
+            size_t typeID = Component::StaticTypeID<T>();
             for (auto& component : m_components)
             {
-                if (component->GetTypeId() == typeID)
+                if (component->GetTypeID() == typeID || ComponentFactory::GetInstance().HasParent(component->GetTypeID(), typeID))
                 {
                     return static_cast<T*>(component.get());
                 }
             }
+            
             return nullptr;
         }
         

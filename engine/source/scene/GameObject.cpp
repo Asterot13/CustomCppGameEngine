@@ -1,5 +1,6 @@
 ﻿#include "GameObject.h"
 #include <cgltf.h>
+#include <iostream>
 #include "Engine.h"
 #include "Scene.h"
 #include "render/Mesh.h"
@@ -13,8 +14,6 @@
 
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/matrix_decompose.hpp>
-
-
 
 namespace eng
 {
@@ -85,6 +84,11 @@ namespace eng
         }
         
         return nullptr;
+    }
+
+    const std::vector<std::unique_ptr<GameObject>>& GameObject::GetChildren() const
+    {
+        return m_children;
     }
 
     bool GameObject::SetParent(GameObject* parent)
@@ -728,6 +732,8 @@ namespace eng
         {
             return it->second->CreateObject();
         }
+        
+        std::cerr << "Unknown GameObject type: '" << typeName << "'. Check type name and registration.\n";
         return nullptr;
     }
 }
