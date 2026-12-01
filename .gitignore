@@ -9,3 +9,6 @@ CMakeLists.txt.DotSettings.user
 
 # Audio engine uploads automaticaly
 /engine/thirdparty/miniaudio/
+
+# FreeType is downloaded automatically by CMake
+/engine/thirdparty/freetype/

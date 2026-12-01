@@ -79,6 +79,10 @@ set(PROJECT_SOURCE_FILES
         source/physics/KinematicCharacterController.cpp
         source/physics/CollisionObject.h
         source/physics/CollisionObject.cpp
+        source/font/Font.h
+        source/font/Font.cpp
+        source/font/FontManager.h
+        source/font/FontManager.cpp
         source/eng.h
 )
 
@@ -119,6 +123,17 @@ if (APPLE)
         ${COREFOUNDATION_FRAMEWORK}
     )
 endif ()
+
+# Include FreeType
+FetchContent_Declare(
+        freetype
+        GIT_REPOSITORY https://github.com/freetype/freetype.git
+        GIT_TAG VER-2-15-0
+        GIT_SHALLOW TRUE
+        SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/freetype"
+)
+
+FetchContent_MakeAvailable(freetype)
 
 # Include Bullet Physics
 option(BUILD_UNIT_TESTS OFF)
@@ -164,4 +179,5 @@ target_link_libraries(${PROJECT_NAME}
     BulletCollision
     BulletDynamics
     miniaudio
+    freetype
 )

@@ -8,6 +8,7 @@
 #include "io/FileSystem.h"
 #include "physics/PhysicsManager.h"
 #include "audio/AudioManager.h"
+#include "font/FontManager.h"
 
 struct GLFWwindow;
 namespace eng
@@ -38,6 +39,7 @@ namespace eng
         TextureManager& GetTextureManager();
         PhysicsManager& GetPhysicsManager();
         AudioManager& GetAudioManager();
+        FontManager& GetFontManager();
         
         Scene* GetScene() const;
         void SetScene(const std::shared_ptr<Scene>& scene);
@@ -53,6 +55,8 @@ namespace eng
         TextureManager m_textureManager;
         PhysicsManager m_physicsManager;
         AudioManager m_audioManager;
+        FontManager m_fontManager;
+        
         std::shared_ptr<Scene> m_currentScene;
     };   
 }

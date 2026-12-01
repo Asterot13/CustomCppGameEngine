@@ -96,6 +96,7 @@ namespace eng
         m_physicsManager.Init();
         m_renderQueue.Init();
         m_audioManager.Init();
+        m_fontManager.Init();
  
         return m_application->Init();
     }
@@ -212,6 +213,11 @@ namespace eng
     AudioManager& Engine::GetAudioManager()
     {
         return m_audioManager;
+    }
+
+    FontManager& Engine::GetFontManager()
+    {
+        return m_fontManager;
     }
 
     Scene* Engine::GetScene() const
