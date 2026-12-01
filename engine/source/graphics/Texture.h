@@ -18,6 +18,9 @@ namespace eng
         
         static std::shared_ptr<Texture> LoadFromFile(const std::string& path);
         
+        int GetWidth() const;
+        int GetHeight() const;
+        
     private:
         GLuint m_TextureID = 0;
         int m_Width = 0;

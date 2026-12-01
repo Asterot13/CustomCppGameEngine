@@ -8,6 +8,7 @@
 
 namespace eng
 {
+    // Keyboard, mouse and viewport callbacks
     void keyCallBack(GLFWwindow* window, int key, int scancode, int action, int mods)
     {
         auto& inputManager = Engine::GetInstance().GetInputManager();
@@ -37,10 +38,14 @@ namespace eng
     void cursorPositionCallBack(GLFWwindow* window, double xpos, double ypos)
     {
         auto& inputManager = Engine::GetInstance().GetInputManager();
-        //inputManager.SetMousePositionPrev(inputManager.GetMousePositionCurrent());
         inputManager.SetMousePositionCurrent(glm::vec2(static_cast<float>(xpos), static_cast<float>(ypos)));
         
         inputManager.SetMousePositionChanged(true);
+    }
+    
+    void windowSizeCallBack(GLFWwindow* window, int width, int height)
+    {
+        eng::Engine::GetInstance().GetGraphicsAPI().SetViewport(0, 0, width, height);
     }
     
     Engine& Engine::GetInstance()
@@ -81,6 +86,7 @@ namespace eng
         glfwSetKeyCallback(m_window, keyCallBack);
         glfwSetMouseButtonCallback(m_window, mouseButtonCallBack);
         glfwSetCursorPosCallback(m_window, cursorPositionCallBack);
+        glfwSetWindowSizeCallback(m_window, windowSizeCallBack);
         glfwSetInputMode(m_window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
         
         glfwMakeContextCurrent(m_window);
@@ -93,6 +99,7 @@ namespace eng
         }
         
         m_graphicsAPI.Init();
+        m_graphicsAPI.SetViewport(0, 0, width, height);
         m_physicsManager.Init();
         m_renderQueue.Init();
         m_audioManager.Init();

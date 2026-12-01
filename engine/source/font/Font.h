@@ -20,7 +20,7 @@ namespace eng
     public:
         int GetSize() const;
         const GlyphDescription& GetGlyphDescription(char asciiCode) const;
-        const Texture& GetTexture(char asciiCode) const;
+        const std::shared_ptr<Texture>& GetTexture() const;
         
     private:
         int m_size = 0;

@@ -100,6 +100,18 @@ bool Game::Init()
 	Camera->AddComponent(CameraComponent);
 	m_scene->SetMainCamera(Camera);
 	
+	auto Canvas = m_scene->CreateGameObject("Canvas");
+	auto CanvasComponent = new eng::CanvasComponent();
+	Canvas->AddComponent(CanvasComponent);
+	
+	auto text = m_scene->CreateGameObject("Text", Canvas);
+	text->SetPosition2D(glm::vec2(300.0f, 300.0f));
+	auto textComponent = new eng::TextComponent();
+	text->AddComponent(textComponent);
+	textComponent->SetText("Hello");
+	textComponent->SetFont("font/arial.ttf", 72);
+	textComponent->SetColor(glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
+	
 	return true;
 }
 

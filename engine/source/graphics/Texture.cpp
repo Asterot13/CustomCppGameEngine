@@ -73,6 +73,16 @@ namespace eng
         return result;
     }
 
+    int Texture::GetWidth() const
+    {
+        return m_Width;
+    }
+
+    int Texture::GetHeight() const
+    {
+        return m_Height;
+    }
+
     std::shared_ptr<Texture> TextureManager::GetOrLoadTexture(const std::string& path)
     {
         auto it = m_Textures.find(path);

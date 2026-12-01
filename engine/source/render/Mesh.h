@@ -24,6 +24,10 @@ namespace eng
         void Bind();
         void Unbind();
         void Draw();
+        void DrawIndexedRange(uint32_t startIndex, uint32_t indexCount);
+        
+        void UpdateDynamic(const std::vector<float>& vertices);
+        void UpdateDynamic(const std::vector<float>& vertices, const std::vector<uint32_t>& indices);
         
     private:
         VertexLayout m_vertexLayout;

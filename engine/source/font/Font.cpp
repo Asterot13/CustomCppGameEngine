@@ -12,8 +12,8 @@ namespace eng
         return m_descriptions[static_cast<unsigned int>(asciiCode)];
     }
 
-    const Texture& Font::GetTexture(char asciiCode) const
+    const std::shared_ptr<Texture>& Font::GetTexture() const
     {
-        return *m_texture.get();
+        return m_texture;
     }
 }
