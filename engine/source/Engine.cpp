@@ -28,10 +28,12 @@ namespace eng
         if (action == GLFW_PRESS)
         {
             inputManager.SetMouseButtonPressed(button, true);
+            inputManager.SetMouseButtonWasPressed(button, true);
         }
         else if (action == GLFW_RELEASE)
         {
             inputManager.SetMouseButtonPressed(button, false);
+            inputManager.SetMouseButtonWasReleased(button, true);
         }
     }
     
@@ -126,6 +128,11 @@ namespace eng
             
             m_physicsManager.Update(DeltaTime);
             
+            if (m_uiInputSystem.IsActive())
+            {
+                m_uiInputSystem.Update(DeltaTime);
+            }
+            
             m_application->Update(DeltaTime);
             
             m_graphicsAPI.SetClearColor(1.f, 1.f, 1.f, 1.f);
@@ -161,7 +168,7 @@ namespace eng
             glfwSwapBuffers(m_window);
             
             m_inputManager.SetMousePositionPrev(m_inputManager.GetMousePositionCurrent());
-            m_inputManager.SetMousePositionChanged(false);
+            m_inputManager.ClearStates();
         }
     }
 
@@ -225,6 +232,11 @@ namespace eng
     FontManager& Engine::GetFontManager()
     {
         return m_fontManager;
+    }
+
+    UIInputSystem& Engine::GetUIInputSystem()
+    {
+        return m_uiInputSystem;
     }
 
     Scene* Engine::GetScene() const

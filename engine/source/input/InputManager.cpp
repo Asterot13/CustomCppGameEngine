@@ -41,7 +41,47 @@ namespace eng
         
         return m_mouseKeys[button];
     }
-    
+
+    void InputManager::SetMouseButtonWasPressed(int button, bool pressed)
+    {
+        if (button < 0 || button >= static_cast<int>(m_mouseKeysPressed.size()))
+        {
+            return;
+        }
+        
+        m_mouseKeysPressed[button] = pressed;
+    }
+
+    bool InputManager::WasMouseButtonPressed(int button) const
+    {
+        if (button < 0 || button >= static_cast<int>(m_mouseKeysPressed.size()))
+        {
+            return false;
+        }
+        
+        return m_mouseKeysPressed[button];
+    }
+
+    void InputManager::SetMouseButtonWasReleased(int button, bool pressed)
+    {
+        if (button < 0 || button >= static_cast<int>(m_mouseKeysReleased.size()))
+        {
+            return;
+        }
+        
+        m_mouseKeysReleased[button] = pressed;
+    }
+
+    bool InputManager::WasMouseButtonReleased(int button) const
+    {
+        if (button < 0 || button >= static_cast<int>(m_mouseKeysReleased.size()))
+        {
+            return false;
+        }
+        
+        return m_mouseKeysReleased[button];
+    }
+
     void InputManager::SetMousePositionPrev(const glm::vec2& position)
     {
         m_mousePositionPrev = position;
@@ -70,5 +110,19 @@ namespace eng
     bool InputManager::IsMousePositionChanged() const
     {
         return m_MousePositionChanged;
+    }
+
+    void InputManager::ClearStates()
+    {
+        SetMousePositionChanged(false);
+        for (auto& key : m_mouseKeysPressed)
+        {
+            SetMouseButtonWasPressed(key, false);
+        }
+        
+        for (auto& key : m_mouseKeysReleased)
+        {
+            SetMouseButtonWasReleased(key, false);
+        }
     }
 }

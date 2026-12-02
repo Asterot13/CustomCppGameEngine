@@ -104,7 +104,7 @@ namespace eng
             upperRightPos.x, upperRightPos.y, Color.r, Color.g, Color.b, Color.a, upperRightUV.x, upperRightUV.y,
             lowerLeftPos.x, upperRightPos.y, Color.r, Color.g, Color.b, Color.a, lowerLeftUV.x, upperRightUV.y,
             lowerLeftPos.x, lowerLeftPos.y, Color.r, Color.g, Color.b, Color.a, lowerLeftUV.x, lowerLeftUV.y,
-            upperRightPos.x, lowerLeftPos.y, Color.r, Color.g, Color.b, Color.a, upperRightUV.x, lowerLeftUV.y,
+            upperRightPos.x, lowerLeftPos.y, Color.r, Color.g, Color.b, Color.a, upperRightUV.x, lowerLeftUV.y
         });
         
         m_indices.insert(m_indices.end(), { 
@@ -113,6 +113,26 @@ namespace eng
         });
         
         UpdateBatches(texture);
+    }
+
+    void CanvasComponent::DrawRect(const glm::vec2& lowerLeftPos, const glm::vec2& upperRightPos,
+        const glm::vec4& Color)
+    {
+        uint32_t base = static_cast<uint32_t>(m_vertices.size() / 8);
+        
+        m_vertices.insert(m_vertices.end(), {
+            upperRightPos.x, upperRightPos.y, Color.r, Color.g, Color.b, Color.a, 1.0f, 1.0f,
+            lowerLeftPos.x, upperRightPos.y, Color.r, Color.g, Color.b, Color.a, 0.0f, 1.0f,
+            lowerLeftPos.x, lowerLeftPos.y, Color.r, Color.g, Color.b, Color.a, 0.0f, 0.0f,
+            upperRightPos.x, lowerLeftPos.y, Color.r, Color.g, Color.b, Color.a, 1.0f, 0.0f
+        });
+        
+        m_indices.insert(m_indices.end(), { 
+            base, base + 1, base + 2, 
+            base, base + 2, base + 3
+        });
+        
+        UpdateBatches(nullptr);
     }
 
     void CanvasComponent::UpdateBatches(Texture* texture)

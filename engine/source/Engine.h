@@ -9,6 +9,7 @@
 #include "physics/PhysicsManager.h"
 #include "audio/AudioManager.h"
 #include "font/FontManager.h"
+#include "scene/components/ui/UIInputSystem.h"
 
 struct GLFWwindow;
 namespace eng
@@ -40,6 +41,7 @@ namespace eng
         PhysicsManager& GetPhysicsManager();
         AudioManager& GetAudioManager();
         FontManager& GetFontManager();
+        UIInputSystem& GetUIInputSystem();
         
         Scene* GetScene() const;
         void SetScene(const std::shared_ptr<Scene>& scene);
@@ -56,6 +58,7 @@ namespace eng
         PhysicsManager m_physicsManager;
         AudioManager m_audioManager;
         FontManager m_fontManager;
+        UIInputSystem m_uiInputSystem;
         
         std::shared_ptr<Scene> m_currentScene;
     };   

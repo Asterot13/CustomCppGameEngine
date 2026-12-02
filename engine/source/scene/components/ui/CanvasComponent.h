@@ -29,6 +29,8 @@ namespace eng
                       Texture* texture, const glm::vec4& Color
         );
         
+        void DrawRect(const glm::vec2& lowerLeftPos, const glm::vec2& upperRightPos, const glm::vec4& Color);
+        
     private:
         void UpdateBatches(Texture* texture);
         
