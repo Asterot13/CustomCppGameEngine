@@ -104,12 +104,22 @@ bool Game::Init()
 	auto CanvasComponent = new eng::CanvasComponent();
 	Canvas->AddComponent(CanvasComponent);
 	
+	auto& uiInput = eng::Engine::GetInstance().GetUIInputSystem();
+	uiInput.SetActive(true);
+	uiInput.SetCanvas(CanvasComponent);
+	
+	auto button = m_scene->CreateGameObject("Button", Canvas);
+	button->SetPosition2D(glm::vec2(300.0f, 300.0f));
+	auto buttonComponent = new eng::ButtonComponent();
+	buttonComponent->SetRect(glm::vec2(150.0f, 50.0f));
+	button->AddComponent(buttonComponent);
+	
 	auto text = m_scene->CreateGameObject("Text", Canvas);
 	text->SetPosition2D(glm::vec2(300.0f, 300.0f));
 	auto textComponent = new eng::TextComponent();
 	text->AddComponent(textComponent);
 	textComponent->SetText("Hello");
-	textComponent->SetFont("font/arial.ttf", 72);
+	textComponent->SetFont("font/arial.ttf", 24);
 	textComponent->SetColor(glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
 	
 	return true;

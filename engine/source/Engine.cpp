@@ -89,7 +89,6 @@ namespace eng
         glfwSetMouseButtonCallback(m_window, mouseButtonCallBack);
         glfwSetCursorPosCallback(m_window, cursorPositionCallBack);
         glfwSetWindowSizeCallback(m_window, windowSizeCallBack);
-        glfwSetInputMode(m_window, GLFW_CURSOR, GLFW_CURSOR_DISABLED);
         
         glfwMakeContextCurrent(m_window);
         
@@ -182,6 +181,11 @@ namespace eng
             glfwTerminate();
             m_window = nullptr;
         }
+    }
+
+    void Engine::SetCursorEnabled(bool enabled)
+    {
+        glfwSetInputMode(m_window, GLFW_CURSOR, enabled ? GLFW_CURSOR_NORMAL : GLFW_CURSOR_DISABLED);
     }
 
     void Engine::SetApplication(Application* app)

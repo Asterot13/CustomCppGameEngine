@@ -95,6 +95,20 @@ namespace eng
         Engine::GetInstance().GetRenderQueue().Submit(command);
     }
 
+    void CanvasComponent::CollectUI(UIElementComponent* Element, std::vector<UIElementComponent*>& out)
+    {
+        out.push_back(Element);
+        
+        const auto& children = Element->GetOwner()->GetChildren();
+        for (const auto& child : children)
+        {
+            if (auto* component = child->GetComponent<UIElementComponent>())
+            {
+                CollectUI(component, out);
+            }
+        }
+    }
+
     void CanvasComponent::DrawRect(const glm::vec2& lowerLeftPos, const glm::vec2& upperRightPos,
                                    const glm::vec2& lowerLeftUV, const glm::vec2& upperRightUV, Texture* texture, const glm::vec4& Color)
     {

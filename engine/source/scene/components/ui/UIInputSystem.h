@@ -1,8 +1,10 @@
 ﻿#pragma once
+#include <vector>
 
 namespace eng
 {
     class CanvasComponent;
+    class UIElementComponent;
     
     class UIInputSystem
     {
@@ -12,8 +14,12 @@ namespace eng
         bool IsActive() const;
         void SetCanvas(CanvasComponent* canvas);
         
+        std::vector<UIElementComponent*> CollectUI(CanvasComponent* canvas);
+        
     private:
         bool m_active = false;
         CanvasComponent* m_canvas = nullptr;
+        UIElementComponent* m_hovered = nullptr;
+        UIElementComponent* m_pressed = nullptr;
     };
 }

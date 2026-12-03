@@ -16,7 +16,7 @@ namespace eng
         position.x -= m_rect.x * m_pivot.x;
         position.y -= m_rect.y * m_pivot.y;
         
-        canvas->DrawRect(position, position + m_rect.x, *m_currentColor);
+        canvas->DrawRect(position, position + m_rect, *m_currentColor);
     }
 
     bool ButtonComponent::HitTest(const glm::vec2& point) const
@@ -58,6 +58,48 @@ namespace eng
         }
     }
 
+    void ButtonComponent::LoadProperties(const nlohmann::json& properties)
+    {
+        if (properties.contains("rect"))
+        {
+            auto rectObj = properties["rect"];
+            SetRect(glm::vec2(rectObj.value("x", 1.0f), rectObj.value("y", 1.0f)));
+        }
+        
+        if (properties.contains("color"))
+        {
+            auto colorObj = properties["color"];
+            SetColor(glm::vec4(
+                colorObj.value("r", 1.0f),
+                colorObj.value("g", 1.0f),
+                colorObj.value("b", 1.0f),
+                colorObj.value("a", 1.0f)
+                ));
+        }
+        
+        if (properties.contains("hovered"))
+        {
+            auto hoveredObj = properties["hovered"];
+            SetHoverColor(glm::vec4(
+                hoveredObj.value("r", 1.0f),
+                hoveredObj.value("g", 1.0f),
+                hoveredObj.value("b", 1.0f),
+                hoveredObj.value("a", 1.0f)
+            ));
+        }
+        
+        if (properties.contains("pressed"))
+        {
+            auto pressedObj = properties["pressed"];
+            SetPressedColor(glm::vec4(
+                pressedObj.value("r", 1.0f),
+                pressedObj.value("g", 1.0f),
+                pressedObj.value("b", 1.0f),
+                pressedObj.value("a", 1.0f)
+                ));
+        }
+    }
+
     void ButtonComponent::SetRect(const glm::vec2& rect)
     {
         m_rect = rect;
@@ -76,5 +118,25 @@ namespace eng
     const glm::vec4& ButtonComponent::GetColor() const
     {
         return m_color;
+    }
+
+    void ButtonComponent::SetHoverColor(const glm::vec4& color)
+    {
+        m_hoveredColor = color;
+    }
+
+    const glm::vec4& ButtonComponent::GetHoverColor() const
+    {
+        return m_hoveredColor;
+    }
+
+    void ButtonComponent::SetPressedColor(const glm::vec4& color)
+    {
+        m_pressedColor = color;
+    }
+
+    const glm::vec4& ButtonComponent::GetPressedColor() const
+    {
+        return m_pressedColor;
     }
 }
