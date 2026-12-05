@@ -133,8 +133,7 @@ namespace eng
             }
             
             m_application->Update(DeltaTime);
-            
-            m_graphicsAPI.SetClearColor(1.f, 1.f, 1.f, 1.f);
+
             m_graphicsAPI.ClearBuffers();
             
             CameraData cameraData;

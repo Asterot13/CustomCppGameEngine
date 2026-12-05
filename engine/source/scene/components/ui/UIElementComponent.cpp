@@ -8,7 +8,7 @@ namespace eng
         
     }
 
-    bool UIElementComponent::HitTest(const glm::vec2& point) const
+    bool UIElementComponent::HitTest(const glm::vec2& point)
     {
         return false;
     }

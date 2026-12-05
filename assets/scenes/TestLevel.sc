@@ -204,6 +204,19 @@
             [
                 {
                     "type": "CanvasComponent"
+                },
+                {
+                    "type": "RectTransformComponent",
+                    "anchor":
+                    {
+                        "x": 0.5,
+                        "y": 0.5
+                    },
+                    "pivot":
+                    {
+                        "x": 0,
+                        "y": 0
+                    }
                 }
             ],
             "children":
@@ -212,18 +225,31 @@
                     "name": "PlayButton",
                     "position": 
                     {
-                        "x" : 500,
-                        "y" : 550,
+                        "x" : 0,
+                        "y" : 50,
                         "z" : 0
                     },
                     "components":
                     [
                         {
-                            "type": "ButtonComponent",
-                            "rect":
+                            "type": "ButtonComponent"
+                        },
+                        {
+                            "type": "RectTransformComponent",
+                            "size":
                             {
                                 "x": 150,
                                 "y": 50
+                            },
+                            "anchor":
+                            {
+                                "x": 0.5,
+                                "y": 0.5
+                            },
+                            "pivot":
+                            {
+                                "x": 0.5,
+                                "y": 0.5
                             }
                         }
                     ],
@@ -248,6 +274,19 @@
                                         "b": 0.0,
                                         "a": 1.0
                                     }
+                                },
+                                {
+                                    "type": "RectTransformComponent",
+                                    "anchor":
+                                    {
+                                        "x": 0.5,
+                                        "y": 0.5
+                                    },
+                                    "pivot":
+                                    {
+                                        "x": 0.5,
+                                        "y": 0.5
+                                    }
                                 }
                             ]
                         }
@@ -257,18 +296,31 @@
                     "name": "ExitButton",
                     "position": 
                     {
-                        "x" : 500,
-                        "y" : 350,
+                        "x" : 0,
+                        "y" : -50,
                         "z" : 0
                     },
                     "components":
                     [
                         {
-                            "type": "ButtonComponent",
-                            "rect":
+                            "type": "ButtonComponent"
+                        },
+                        {
+                            "type": "RectTransformComponent",
+                            "size":
                             {
                                 "x": 150,
                                 "y": 50
+                            },
+                            "anchor":
+                            {
+                                "x": 0.5,
+                                "y": 0.5
+                            },
+                            "pivot":
+                            {
+                                "x": 0.5,
+                                "y": 0.5
                             }
                         }
                     ],
@@ -292,6 +344,19 @@
                                         "g": 0.0,
                                         "b": 0.0,
                                         "a": 1.0
+                                    }
+                                },
+                                {
+                                    "type": "RectTransformComponent",
+                                    "anchor":
+                                    {
+                                        "x": 0.5,
+                                        "y": 0.5
+                                    },
+                                    "pivot":
+                                    {
+                                        "x": 0.5,
+                                        "y": 0.5
                                     }
                                 }
                             ]

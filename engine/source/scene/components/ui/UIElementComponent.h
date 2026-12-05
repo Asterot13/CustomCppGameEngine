@@ -9,19 +9,15 @@ namespace eng
     
     class UIElementComponent : public Component
     {
-        COMPONENT(UIElementComponent);
+        COMPONENT(UIElementComponent)
     public:
         virtual void Render(CanvasComponent* canvas);
-        virtual bool HitTest(const glm::vec2& point) const;
+        virtual bool HitTest(const glm::vec2& point);
         virtual void OnPointerEnter();
         virtual void OnPointerExit();
         virtual void OnPointerUp();
         virtual void OnPointerDown();
         virtual void OnClick();
-        
-    protected:
-        glm::vec2 m_pivot = glm::vec2(0.5f);
-        
     };
 }
 

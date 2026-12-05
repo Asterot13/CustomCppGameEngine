@@ -1,6 +1,7 @@
 ﻿#include "ButtonComponent.h"
 
 #include "CanvasComponent.h"
+#include "RectTransformComponent.h"
 #include "scene/GameObject.h"
 
 namespace eng
@@ -12,22 +13,31 @@ namespace eng
             return;
         }
         
-        auto position = GetOwner()->GetWorldPosition2D();
-        position.x -= m_rect.x * m_pivot.x;
-        position.y -= m_rect.y * m_pivot.y;
+        auto rectTransform = GetOwner()->GetComponent<RectTransformComponent>();
+        if (!rectTransform)
+        {
+            return;
+        }
         
-        canvas->DrawRect(position, position + m_rect, *m_currentColor);
+        auto ownerPosition = rectTransform->GetScreenPosition();
+        ownerPosition -= rectTransform->GetSize() * rectTransform->GetPivot();
+        
+        canvas->DrawRect(ownerPosition, ownerPosition + rectTransform->GetSize(), *m_currentColor);
     }
 
-    bool ButtonComponent::HitTest(const glm::vec2& point) const
+    bool ButtonComponent::HitTest(const glm::vec2& point)
     {
-        auto ownerPosition = GetOwner()->GetWorldPosition2D();
-        float x1 = ownerPosition.x - m_rect.x * m_pivot.x;
-        float y1 = ownerPosition.y - m_rect.y * m_pivot.y;
-        float x2 = x1 + m_rect.x;
-        float y2 = y1 + m_rect.y;
+        auto* rectTransform = GetOwner()->GetComponent<RectTransformComponent>();
+        if (!rectTransform)
+        {
+            return false;
+        }
         
-        return (x1 <= point.x && x2 >= point.x && y1 <= point.y && y2 >= point.y); 
+        auto ownerPosition = rectTransform->GetScreenPosition();
+        auto p1 = ownerPosition - rectTransform->GetSize() * rectTransform->GetPivot();
+        auto p2 = p1 + rectTransform->GetSize();
+        
+        return (p1.x <= point.x && p2.x >= point.x && p1.y <= point.y && p2.y >= point.y); 
     }
 
     void ButtonComponent::OnPointerEnter()
@@ -60,12 +70,6 @@ namespace eng
 
     void ButtonComponent::LoadProperties(const nlohmann::json& properties)
     {
-        if (properties.contains("rect"))
-        {
-            auto rectObj = properties["rect"];
-            SetRect(glm::vec2(rectObj.value("x", 1.0f), rectObj.value("y", 1.0f)));
-        }
-        
         if (properties.contains("color"))
         {
             auto colorObj = properties["color"];
@@ -98,16 +102,6 @@ namespace eng
                 pressedObj.value("a", 1.0f)
                 ));
         }
-    }
-
-    void ButtonComponent::SetRect(const glm::vec2& rect)
-    {
-        m_rect = rect;
-    }
-
-    const glm::vec2& ButtonComponent::GetRect() const
-    {
-        return m_rect;
     }
 
     void ButtonComponent::SetColor(const glm::vec4& color)

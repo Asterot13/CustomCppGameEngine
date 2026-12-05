@@ -1,6 +1,7 @@
 ﻿#include "CanvasComponent.h"
 
 #include "Engine.h"
+#include "RectTransformComponent.h"
 #include "UIElementComponent.h"
 #include "BulletCollision/BroadphaseCollision/btBroadphaseProxy.h"
 #include "GL/glew.h"
@@ -50,6 +51,16 @@ namespace eng
         if (!m_active)
         {
             return;
+        }
+        
+        if (auto* rectTransform = GetOwner()->GetComponent<RectTransformComponent>())
+        {
+            auto& gfx = Engine::GetInstance().GetGraphicsAPI();
+            const auto& viewport = gfx.GetViewport();
+            rectTransform->SetSize(glm::vec2(
+                static_cast<float>(viewport.width), 
+                static_cast<float>(viewport.height)
+                ));
         }
         
         BeginRendering();

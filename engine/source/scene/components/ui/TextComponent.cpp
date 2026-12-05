@@ -3,6 +3,7 @@
 #include "Engine.h"
 #include "scene/GameObject.h"
 #include "CanvasComponent.h"
+#include "RectTransformComponent.h"
 
 namespace eng
 {
@@ -106,9 +107,10 @@ namespace eng
         m_font = Engine::GetInstance().GetFontManager().GetFont(path, size);
     }
 
-    glm::vec2 TextComponent::GetPivotPos() const
+    glm::vec2 TextComponent::GetPivotPos()
     {
-        auto pos = m_owner->GetWorldPosition2D();
+        auto* rectTransform = GetOwner()->GetComponent<RectTransformComponent>();
+        auto pos = rectTransform ? rectTransform->GetScreenPosition() : GetOwner()->GetWorldPosition2D();
         
         glm::vec2 rect(0.0f);
         for (const auto& c : m_text)
@@ -118,8 +120,13 @@ namespace eng
             rect.y = std::max(rect.y, static_cast<float>(desc.height));
         }
         
-        pos.x -= std::round(rect.x * m_pivot.x);
-        pos.y -= std::round(rect.y * m_pivot.y);
+        if (rectTransform)
+        {
+            pos -= rect * rectTransform->GetPivot();
+        }
+        
+        pos.x = std::round(pos.x);
+        pos.y = std::round(pos.y);
         return pos;
     }
 }

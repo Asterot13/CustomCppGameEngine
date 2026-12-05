@@ -127,6 +127,13 @@ bool Game::Init()
 		}
 	}
 	
+	engine.GetGraphicsAPI().SetClearColor(
+		117.0f / 256.0f,
+		187.0f / 256.0f,
+		253.0f / 256.0f,
+		1.0f
+	);
+	
 #if 0
 	// 2D scene
 	m_scene = std::make_shared<eng::Scene>();
