@@ -132,7 +132,7 @@ OpenGLGameEngine/
 Clone the repository:
 
 ```bash
-git clone https://github.com/Asterot13/OpenGLGameEngine.git
+git clone https://github.com/Asterot13/CustomCppGameEngine.git
 cd OpenGLGameEngine
 ```
 
