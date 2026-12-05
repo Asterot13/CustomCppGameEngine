@@ -1,4 +1,4 @@
-# OpenGL Game Engine
+# Custom C++ Game Engine
 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus)
 ![OpenGL](https://img.shields.io/badge/Graphics-OpenGL-5586A4?logo=opengl)
