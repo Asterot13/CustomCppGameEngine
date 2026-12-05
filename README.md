@@ -7,7 +7,7 @@
 
 ## Overview
 
-OpenGL Game Engine is a personal game engine project written in modern C++ (C++17) using OpenGL as its graphics API. The project was created to explore low-level graphics programming, game engine architecture, and the integration of core gameplay systems into a single runtime.
+Custom C++ Game Engine is a personal game engine project written in modern C++ (C++17) using OpenGL as its graphics API. The project was created to explore low-level graphics programming, game engine architecture, and the integration of core gameplay systems into a single runtime.
 
 The engine provides a component-based scene architecture, 2D and 3D rendering capabilities, physics simulation, transform animation, audio playback, a user interface system, and asset loading. A first-person gameplay demo brings these systems together in an interactive environment.
 
