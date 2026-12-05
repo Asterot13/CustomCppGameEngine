@@ -169,6 +169,8 @@ namespace eng
             m_inputManager.SetMousePositionPrev(m_inputManager.GetMousePositionCurrent());
             m_inputManager.ClearStates();
         }
+        
+        m_application.reset(nullptr);
     }
 
     void Engine::Destroy()
@@ -243,9 +245,9 @@ namespace eng
         return m_uiInputSystem;
     }
 
-    Scene* Engine::GetScene() const
+    const std::shared_ptr<Scene>& Engine::GetScene() const
     {
-        return m_currentScene.get();
+        return m_currentScene;
     }
 
     void Engine::SetScene(const std::shared_ptr<Scene>& scene)

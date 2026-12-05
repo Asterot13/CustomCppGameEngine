@@ -16,6 +16,7 @@ namespace eng
         void Update(float DeltaTime);
         void Clear();
         bool SetParent(GameObject* game_object, GameObject* parent);
+        GameObject* FindObjectByName(const std::string& name);
         
         GameObject* CreateGameObject(const std::string& name, GameObject* parent = nullptr);
         GameObject* CreateGameObject(const std::string& type, const std::string& name, GameObject* parent = nullptr);

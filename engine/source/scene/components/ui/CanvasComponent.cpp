@@ -38,9 +38,20 @@ namespace eng
         
         m_mesh = std::make_shared<Mesh>(layout, m_vertices, m_indices);
     }
+    
+    void CanvasComponent::LoadProperties(const nlohmann::json& properties)
+    {
+        bool active = properties.value("active", true);
+        SetActive(active);
+    }
 
     void CanvasComponent::Update(float DeltaTime)
     {
+        if (!m_active)
+        {
+            return;
+        }
+        
         BeginRendering();
         const auto& children = m_owner->GetChildren();
         for (const auto& child : children)
@@ -147,6 +158,16 @@ namespace eng
         });
         
         UpdateBatches(nullptr);
+    }
+
+    void CanvasComponent::SetActive(bool active)
+    {
+        m_active = active;
+    }
+
+    bool CanvasComponent::IsActive() const
+    {
+        return m_active;
     }
 
     void CanvasComponent::UpdateBatches(Texture* texture)

@@ -15,6 +15,13 @@ namespace eng
     std::shared_ptr<ShaderProgram> GraphicsAPI::CreateShaderProgram(const std::string& vertexShaderSource,
                                                                     const std::string& fragmentShaderSource)
     {
+        ShaderKey key{vertexShaderSource, fragmentShaderSource};
+        auto it = m_shaderCache.find(key);
+        if (it != m_shaderCache.end())
+        {
+            return it->second;
+        }
+        
         // Creating and compiling vertex shader
         GLuint VertexShader = glCreateShader(GL_VERTEX_SHADER);
         const char* VertexShaderCStr = vertexShaderSource.c_str();
@@ -64,7 +71,10 @@ namespace eng
         glDeleteShader(VertexShader);
         glDeleteShader(FragmentShader);
         
-        return std::make_shared<ShaderProgram>(ShaderProgramID);
+        auto shaderProgram = std::make_shared<ShaderProgram>(ShaderProgramID);
+        m_shaderCache.emplace(key, shaderProgram);
+        
+        return shaderProgram;
     }
 
     void GraphicsAPI::BindShaderProgram(ShaderProgram* shaderProgram)

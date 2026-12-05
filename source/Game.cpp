@@ -4,6 +4,7 @@
 #include "BaseObjects/JumpPlatform.h"
 #include "BaseObjects/Bullet.h"
 #include <iostream>
+#include "GLFW/glfw3.h"
 
 void Game::RegisterTypes()
 {
@@ -15,6 +16,7 @@ void Game::RegisterTypes()
 bool Game::Init()
 {
 #if 0
+	// Build scene throw the objects
 	m_scene = new eng::Scene();
 	eng::Engine::GetInstance().SetScene(m_scene);
 	auto& fileSystem = eng::Engine::GetInstance().GetFileSystem();
@@ -75,10 +77,57 @@ bool Game::Init()
 #endif
 	
 	// 3D scene
-	// auto scene = eng::Scene::Load("scenes/TestLevel.sc");
-	// m_scene = scene;
-	// eng::Engine::GetInstance().SetScene(scene);
+	auto scene = eng::Scene::Load("scenes/TestLevel.sc");
+	m_scene = scene;
+	auto& engine = eng::Engine::GetInstance();
+	engine.SetScene(m_scene);
 	
+	m_3DRootObject = m_scene->FindObjectByName("3DRoot");
+	if (m_3DRootObject)
+	{
+		m_3DRootObject->SetActive(false);
+	}
+	
+	auto* canvasComponent = engine.GetUIInputSystem().GetCanvas();
+	if (!canvasComponent)
+	{
+		return false;
+	}
+	
+	canvasComponent->SetActive(true);
+	engine.SetCursorEnabled(true);
+	engine.GetUIInputSystem().SetActive(true);
+	
+	if (auto* button = canvasComponent->GetOwner()->FindChildByName("PlayButton"))
+	{
+		if (auto* buttonComponent = button->GetComponent<eng::ButtonComponent>())
+		{
+			buttonComponent->onClick = [&engine, this]
+			{
+				engine.GetUIInputSystem().SetActive(false);
+				engine.GetUIInputSystem().GetCanvas()->SetActive(false);
+				engine.SetCursorEnabled(false);
+				
+				if (m_3DRootObject)
+				{
+					m_3DRootObject->SetActive(true);
+				}
+			};
+		}
+	}
+	
+	if (auto* button = canvasComponent->GetOwner()->FindChildByName("ExitButton"))
+	{
+		if (auto* buttonComponent = button->GetComponent<eng::ButtonComponent>())
+		{
+			buttonComponent->onClick = [&engine, this]
+			{
+				SetNeedsToBeClosed(true);
+			};
+		}
+	}
+	
+#if 0
 	// 2D scene
 	m_scene = std::make_shared<eng::Scene>();
 	eng::Engine::GetInstance().SetScene(m_scene);
@@ -121,6 +170,7 @@ bool Game::Init()
 	textComponent->SetText("Hello");
 	textComponent->SetFont("font/arial.ttf", 24);
 	textComponent->SetColor(glm::vec4(0.0f, 0.0f, 0.0f, 1.0f));
+#endif
 	
 	return true;
 }
@@ -128,6 +178,18 @@ bool Game::Init()
 void Game::Update(float DeltaTime)
 {
 	m_scene->Update(DeltaTime);
+	
+	auto& engine = eng::Engine::GetInstance();
+	if (engine.GetInputManager().IsKeyPressed(GLFW_KEY_ESCAPE))
+	{
+		if (m_3DRootObject && m_3DRootObject->IsActive())
+		{
+			engine.GetUIInputSystem().SetActive(true);
+			engine.GetUIInputSystem().GetCanvas()->SetActive(true);
+			engine.SetCursorEnabled(true);
+			m_3DRootObject->SetActive(false);
+		}
+	}
 }
 
 void Game::Destroy()

@@ -11,6 +11,7 @@
 namespace eng
 {
     class Scene;
+    
     class GameObject
     {
     public:

@@ -12,6 +12,7 @@ namespace eng
         void Update(float deltaTime);
         void SetActive(bool active);
         bool IsActive() const;
+        CanvasComponent* GetCanvas() const;
         void SetCanvas(CanvasComponent* canvas);
         
         std::vector<UIElementComponent*> CollectUI(CanvasComponent* canvas);

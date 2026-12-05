@@ -19,6 +19,7 @@ namespace eng
     
     public:
         void Init() override;
+        void LoadProperties(const nlohmann::json& properties) override;
         void Update(float DeltaTime) override;
         void Render(UIElementComponent* Element);
         void BeginRendering();
@@ -32,6 +33,9 @@ namespace eng
         
         void DrawRect(const glm::vec2& lowerLeftPos, const glm::vec2& upperRightPos, const glm::vec4& Color);
         
+        void SetActive(bool active);
+        bool IsActive() const;
+        
     private:
         void UpdateBatches(Texture* texture);
         
@@ -40,5 +44,6 @@ namespace eng
         std::vector<float> m_vertices;
         std::vector<uint32_t> m_indices;
         std::shared_ptr<Mesh> m_mesh;
+        bool m_active = true;
     };
 }

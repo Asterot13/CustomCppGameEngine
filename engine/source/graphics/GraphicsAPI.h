@@ -2,6 +2,7 @@
 #include "GL/glew.h"
 #include <memory>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 namespace eng
@@ -16,6 +17,27 @@ namespace eng
         int y = 0;
         int width = 0;
         int height = 0;
+    };
+    
+    struct ShaderKey
+    {
+        std::string vertexSource;
+        std::string fragmentSource;
+        
+        bool operator==(const ShaderKey& other) const
+        {
+            return vertexSource == other.vertexSource && fragmentSource == other.fragmentSource;
+        }
+    };
+    
+    struct ShaderKeyHash
+    {
+        std::size_t operator()(const ShaderKey& key) const
+        {
+            std::size_t h1 = std::hash<std::string>{}(key.vertexSource);
+            std::size_t h2 = std::hash<std::string>{}(key.fragmentSource);
+            return h1 ^ (h2 << 1);
+        }
     };
     
     enum class BlendMode
@@ -57,5 +79,6 @@ namespace eng
         std::shared_ptr<ShaderProgram> m_defaultShaderProgram;
         std::shared_ptr<ShaderProgram> m_default2DshaderProgram;
         std::shared_ptr<ShaderProgram> m_defaultUIshaderProgram;
+        std::unordered_map<ShaderKey, std::shared_ptr<ShaderProgram>, ShaderKeyHash> m_shaderCache;
     };
 }

@@ -9,7 +9,7 @@ namespace eng
 {
     void UIInputSystem::Update(float deltaTime)
     {
-        if (!m_active || !m_canvas)
+        if (!m_active || !m_canvas || !m_canvas->IsActive())
         {
             return;
         }
@@ -79,6 +79,11 @@ namespace eng
     bool UIInputSystem::IsActive() const
     {
         return m_active;
+    }
+
+    CanvasComponent* UIInputSystem::GetCanvas() const
+    {
+        return m_canvas;
     }
 
     void UIInputSystem::SetCanvas(CanvasComponent* canvas)

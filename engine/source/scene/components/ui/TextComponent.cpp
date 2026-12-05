@@ -25,9 +25,9 @@ namespace eng
             const auto& desc = m_font->GetGlyphDescription(c);
             
             float x1 = xOrigin;
-            float y1 = yOrigin;
-            float x2 = xOrigin + desc.width;
-            float y2 = yOrigin + desc.height;
+            float y1 = yOrigin - desc.height + desc.yOffset;
+            float x2 = x1 + desc.width;
+            float y2 = y1 + desc.height;
             
             float u1 = static_cast<float>(desc.x0) / static_cast<float>(width);
             float v1 = static_cast<float>(desc.y0) / static_cast<float>(height);

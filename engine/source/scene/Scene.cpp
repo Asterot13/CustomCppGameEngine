@@ -206,6 +206,19 @@ namespace eng
         return result;
     }
 
+    GameObject* Scene::FindObjectByName(const std::string& name)
+    {
+        for (auto& obj : m_gameObjects)
+        {
+            if (auto* child = obj->FindChildByName(name))
+            {
+                return child;
+            }
+        }
+        
+        return nullptr;
+    }
+
     GameObject* Scene::CreateGameObject(const std::string& name, GameObject* parent)
     {
         auto* obj = new GameObject();
@@ -297,6 +310,19 @@ namespace eng
                 if (auto object = child->FindChildByName(cameraObjName))
                 {
                     result->SetMainCamera(object);
+                    break;
+                }
+            }
+        }
+        
+        std::string activeCanvasName = json.value("activeCanvas", "");
+        for (auto& child : result->m_gameObjects)
+        {
+            if (auto canvasObject = child->FindChildByName(activeCanvasName))
+            {
+                if (auto canvasComponent = canvasObject->GetComponent<CanvasComponent>())
+                {
+                    Engine::GetInstance().GetUIInputSystem().SetCanvas(canvasComponent);
                     break;
                 }
             }

@@ -44,7 +44,7 @@ namespace eng
         FontManager& GetFontManager();
         UIInputSystem& GetUIInputSystem();
         
-        Scene* GetScene() const;
+        const std::shared_ptr<Scene>& GetScene() const;
         void SetScene(const std::shared_ptr<Scene>& scene);
         
     private:
