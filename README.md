@@ -124,7 +124,7 @@ OpenGLGameEngine/
 
 - Windows with an OpenGL-capable GPU and appropriate graphics drivers.
 - A C++17-compatible compiler (for example, MSVC from Visual Studio 2022).
-- CMake 3.14 or newer.
+- CMake 3.21 or newer for the Visual Studio 2022 generator.
 - Git and an internet connection for downloading dependencies during configuration.
 
 ### Build from Source
@@ -133,7 +133,7 @@ Clone the repository:
 
 ```bash
 git clone https://github.com/Asterot13/CustomCppGameEngine.git
-cd OpenGLGameEngine
+cd CustomCppGameEngine
 ```
 
 Configure and build using Visual Studio 2022:
